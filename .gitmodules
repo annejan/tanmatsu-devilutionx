@@ -1,0 +1,24 @@
+[submodule "components/devilutionx/devilutionx"]
+	path = components/devilutionx/devilutionx
+	url = https://github.com/diasurgical/devilutionx.git
+[submodule "components/devilutionx/3rdparty/libmpq"]
+	path = components/devilutionx/3rdparty/libmpq
+	url = https://github.com/diasurgical/libmpq.git
+[submodule "components/devilutionx/3rdparty/SDL_audiolib"]
+	path = components/devilutionx/3rdparty/SDL_audiolib
+	url = https://github.com/realnc/SDL_audiolib.git
+[submodule "components/devilutionx/3rdparty/libsmackerdec"]
+	path = components/devilutionx/3rdparty/libsmackerdec
+	url = https://github.com/diasurgical/libsmackerdec.git
+[submodule "components/devilutionx/3rdparty/simpleini"]
+	path = components/devilutionx/3rdparty/simpleini
+	url = https://github.com/brofield/simpleini.git
+[submodule "components/devilutionx/3rdparty/fmt"]
+	path = components/devilutionx/3rdparty/fmt
+	url = https://github.com/fmtlib/fmt.git
+[submodule "components/devilutionx/3rdparty/zlib"]
+	path = components/devilutionx/3rdparty/zlib
+	url = https://github.com/madler/zlib.git
+[submodule "components/devilutionx/3rdparty/bzip2"]
+	path = components/devilutionx/3rdparty/bzip2
+	url = https://sourceware.org/git/bzip2.git

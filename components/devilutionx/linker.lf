@@ -1,0 +1,34 @@
+# The game keeps its dungeon, monster, item and player state in static
+# arrays (about 650 KB). They go to PSRAM with the game's other data without
+# start values, so internal RAM stays free for ESP-IDF and the panel driver.
+# Needs CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y.
+#
+# ESP-IDF's own extram_bss scheme lives in esp_wifi's linker.lf, which is only
+# part of the build when Wi-Fi is, so this component brings its own.
+#
+# The port's own files keep their static data in internal RAM: the audio
+# blocks, the display state, the input state, the log and the crash record.
+# A name here is the name of a source file without its ending, and stands
+# for that one file only.
+
+[scheme:dvx_extram_bss]
+entries:
+    bss -> extern_ram
+    common -> extern_ram
+
+[mapping:devilutionx]
+archive: libdevilutionx.a
+entries:
+    if ESP_ALLOW_BSS_SEG_EXTERNAL_MEMORY = y:
+        * (dvx_extram_bss)
+        audio_out (default)
+        crashlog (default)
+        display (default)
+        dvx_tanmatsu (default)
+        sdl12_audio (default)
+        sdl12_core (default)
+        sdl12_events (default)
+        sdl12_thread (default)
+        sdl12_video (default)
+        sdlog (default)
+        usb_mouse (default)
