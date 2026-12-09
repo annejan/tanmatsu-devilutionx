@@ -25,6 +25,7 @@
 #include "esp_cache.h"
 #include "esp_heap_caps.h"
 #include "esp_lcd_mipi_dsi.h"
+#include "panel_refresh.h"
 #include "esp_log.h"
 #include "esp_rom_sys.h"
 #include "esp_timer.h"
@@ -302,10 +303,31 @@ static void present_now(const uint16_t* picture) {
         return;
     }
 
+    // The buffer to draw into was on screen until the last flip. It is free
+    // once the panel has started a refresh on the other one: wait for that
+    // signal (panel_refresh.c). Without it, wait a whole refresh.
     if (panel_fb_back != NULL && last_flip_us != 0) {
-        int64_t wait = FLIP_SETTLE_US - (esp_timer_get_time() - last_flip_us);
-        if (wait > 0) {
-            sleep_us((uint32_t)wait);
+        static int64_t refresh_wait_us;
+        static int     refresh_waits, refresh_timeouts;
+        const int64_t  t0 = esp_timer_get_time();
+        bool           refreshed = false;
+        if (panel_refresh_available()) {
+            refreshed = panel_refresh_wait(100);
+            refresh_timeouts += !refreshed;
+        }
+        if (!refreshed) {
+            int64_t wait = FLIP_SETTLE_US - (esp_timer_get_time() - last_flip_us);
+            if (wait > 0) {
+                sleep_us((uint32_t)wait);
+            }
+        }
+        refresh_wait_us += esp_timer_get_time() - t0;
+        if (++refresh_waits == 300) {
+            ESP_LOGI(TAG, "Flip wait: %.1f ms a frame on average, %d of 300 without a refresh signal",
+                     refresh_wait_us / 1000.0 / refresh_waits, refresh_timeouts);
+            refresh_wait_us  = 0;
+            refresh_waits    = 0;
+            refresh_timeouts = 0;
         }
     }
 
@@ -360,6 +382,8 @@ static void present_now(const uint16_t* picture) {
     // background, and the next frame must not draw into it before it is done.
     bsp_display_wait(UINT32_MAX);
     last_flip_us = esp_timer_get_time();
+    // A refresh signal from before the flip does not free the old buffer.
+    panel_refresh_clear();
 
     if (panel_fb_back != NULL) {
         uint16_t* previous = panel_fb;

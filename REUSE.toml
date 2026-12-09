@@ -38,7 +38,7 @@ SPDX-License-Identifier = "MIT"
 path = ["LICENSE", "metadata/LICENSE"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Anne Jan Brouwer"
-SPDX-License-Identifier = "LicenseRef-SUL-1.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND Zlib AND bzip2-1.0.6 AND Unlicense"
+SPDX-License-Identifier = "LicenseRef-SUL-1.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND Zlib AND bzip2-1.0.6 AND Unlicense AND Apache-2.0"
 
 # The SDL 1.2 headers, from sdl12-compat.
 [[annotations]]
@@ -111,3 +111,11 @@ precedence = "closest"
 SPDX-FileCopyrightText = "Julian Seward"
 SPDX-License-Identifier = "bzip2-1.0.6"
 
+
+# ESP-IDF's PPA driver with tanmatsu-descent's L8 addition; its source
+# files carry their own headers.
+[[annotations]]
+path = "components/esp_driver_ppa/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2023-2026 Espressif Systems (Shanghai) CO LTD"
+SPDX-License-Identifier = "Apache-2.0"

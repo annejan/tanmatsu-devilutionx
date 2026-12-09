@@ -12,7 +12,7 @@
     "64x64": "icon64.png"
   },
   "author": "Blizzard North (Diablo), the DevilutionX team - Tanmatsu port by Anne Jan Brouwer",
-  "license_type": "LicenseRef-SUL-1.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND Zlib AND bzip2-1.0.6 AND Unlicense",
+  "license_type": "LicenseRef-SUL-1.0 AND MIT AND BSD-2-Clause AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-3.0-or-later AND LGPL-2.1-or-later AND Zlib AND bzip2-1.0.6 AND Unlicense AND Apache-2.0",
   "license_file": "LICENSE",
   "application": [
     {

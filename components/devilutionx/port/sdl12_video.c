@@ -24,6 +24,7 @@
 
 #include "crashlog.h"
 #include "display.h"
+#include "driver/ppa.h"
 #include "esp_attr.h"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -37,10 +38,14 @@ static char const TAG[] = "sdl-video";
 #define MAX_W 800
 #define MAX_H 480
 
-// Kept with the screen surface: the palette as RGB565.
+// Kept with the screen surface: the palette as RGB565 for the CPU, and as
+// ARGB8888 for the PPA.
 struct private_hwdata {
     Uint16 lut[256];
+    Uint32 clut[256];
 };
+
+static ppa_client_handle_t blend_client;  // NULL: the CPU converts
 
 static SDL_Surface* screen;
 static Uint16*      pictures[2];  // RGB565, alternating
@@ -113,6 +118,73 @@ static void draw_fps(Uint16* picture, int w, int h)
     }
 }
 
+// The screen into `picture` by the PPA. The blend takes the screen as both
+// background and foreground, the foreground opaque, so the output is the
+// screen in RGB565. False when the PPA is not there or failed: then the CPU
+// converts.
+static bool convert_ppa(Uint16* picture)
+{
+    if (blend_client == NULL) {
+        return false;
+    }
+    const uint32_t                w  = (uint32_t)screen->w;
+    const uint32_t                h  = (uint32_t)screen->h;
+    const ppa_in_pic_blk_config_t in = {
+        .buffer   = screen->pixels,
+        .pic_w    = w,
+        .pic_h    = h,
+        .block_w  = w,
+        .block_h  = h,
+        .blend_cm = PPA_BLEND_COLOR_MODE_A8,  // read as L8 through the table
+    };
+    const ppa_blend_oper_config_t op = {
+        .in_bg = in,
+        .in_fg = in,
+        .out =
+            {
+                .buffer      = picture,
+                .buffer_size = ((size_t)w * h * 2 + 63) & ~(size_t)63,  // display_alloc_buffer()
+                .pic_w       = w,
+                .pic_h       = h,
+                .blend_cm    = PPA_BLEND_COLOR_MODE_RGB565,
+            },
+        .bg_alpha_update_mode = PPA_ALPHA_FIX_VALUE,
+        .bg_alpha_fix_val     = 255,
+        .fg_alpha_update_mode = PPA_ALPHA_FIX_VALUE,
+        .fg_alpha_fix_val     = 255,
+        .mode                 = PPA_TRANS_MODE_BLOCKING,
+    };
+    ppa_blend_set_l8_clut(screen->hwdata->clut);
+    const esp_err_t res = ppa_do_blend(blend_client, &op);
+    ppa_blend_set_l8_clut(NULL);
+    if (res != ESP_OK) {
+        ESP_LOGW(TAG, "PPA blend failed (%s), converting with the CPU", esp_err_to_name(res));
+        ppa_unregister_client(blend_client);
+        blend_client = NULL;
+        return false;
+    }
+#ifndef DVX_RELEASE
+    // Once, in the debug build, after a few frames with a palette: convert
+    // the same frame with the CPU too and count the pixels that differ.
+    static int checked;
+    if (checked >= 0 && ++checked == 120) {
+        checked = -1;
+        const size_t n   = (size_t)w * h;
+        Uint16*      cpu = (Uint16*)heap_caps_malloc(n * 2, MALLOC_CAP_SPIRAM);
+        if (cpu != NULL) {
+            convert(cpu, (const Uint8*)screen->pixels, screen->hwdata->lut, (int)n);
+            size_t differ = 0;
+            for (size_t i = 0; i < n; i++) {
+                differ += cpu[i] != picture[i];
+            }
+            ESP_LOGI(TAG, "PPA against CPU colour conversion: %u of %u pixels differ", (unsigned)differ, (unsigned)n);
+            heap_caps_free(cpu);
+        }
+    }
+#endif
+    return true;
+}
+
 // Converts the screen into a picture and puts it on the panel.
 static void present(void)
 {
@@ -123,7 +195,9 @@ static void present(void)
     const int64_t t0 = esp_timer_get_time();
 #endif
     Uint16* picture = pictures[back];
-    convert(picture, (const Uint8*)screen->pixels, screen->hwdata->lut, screen->w * screen->h);
+    if (!convert_ppa(picture)) {
+        convert(picture, (const Uint8*)screen->pixels, screen->hwdata->lut, screen->w * screen->h);
+    }
     if (show_fps) {
         draw_fps(picture, screen->w, screen->h);
     }
@@ -549,6 +623,7 @@ int SDL_SetColors(SDL_Surface* s, SDL_Color* colors, int first, int ncolors)
         const SDL_Color c    = colors[i];
         p->colors[first + i] = c;
         if (s->hwdata != NULL) {
+            s->hwdata->clut[first + i] = 0xFF000000u | ((Uint32)c.r << 16) | ((Uint32)c.g << 8) | c.b;
             const Uint16 rgb = (Uint16)(((c.r >> 3) << 11) | ((c.g >> 2) << 5) | (c.b >> 3));
             if (s->hwdata->lut[first + i] != rgb) {
                 s->hwdata->lut[first + i] = rgb;
@@ -729,6 +804,16 @@ SDL_Surface* SDL_SetVideoMode(int width, int height, int bpp, Uint32 flags)
     for (int i = 0; i < 2; i++) {
         heap_caps_free(pictures[i]);
         pictures[i] = new_pictures[i];
+    }
+    if (blend_client == NULL) {
+        const ppa_client_config_t config = {
+            .oper_type             = PPA_OPERATION_BLEND,
+            .max_pending_trans_num = 1,
+        };
+        if (ppa_register_client(&config, &blend_client) != ESP_OK) {
+            ESP_LOGW(TAG, "No PPA blend client, converting with the CPU");
+            blend_client = NULL;
+        }
     }
     display_ready   = true;
     back            = 0;

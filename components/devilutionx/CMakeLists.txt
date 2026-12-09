@@ -141,6 +141,7 @@ set(port_srcs
     port/crashlog.c
     port/display.c
     port/dvx_tanmatsu.cpp
+    port/panel_refresh.c
     port/sdl12_audio.c
     port/sdl12_core.c
     port/sdl12_events.c
@@ -253,8 +254,9 @@ target_compile_options(${COMPONENT_LIB} PRIVATE -O2)
 set_property(SOURCE ${SRC}/main.cpp APPEND PROPERTY COMPILE_DEFINITIONS main=devilutionx_main)
 
 # exit() goes back to the launcher. SDL_GetBasePath() (upstream's SDL 1.2
-# backport reads /proc) gives the game's folder on the card.
-foreach(sym exit SDL_GetBasePath)
+# backport reads /proc) gives the game's folder on the card. The panel
+# driver's callbacks go through port/panel_refresh.c, for the refresh signal.
+foreach(sym exit SDL_GetBasePath esp_lcd_dpi_panel_register_event_callbacks)
     target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=${sym}")
 endforeach()
 # Keep a crash report for the next run (port/crashlog.c)

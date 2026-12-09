@@ -25,6 +25,7 @@ entries:
         crashlog (default)
         display (default)
         dvx_tanmatsu (default)
+        panel_refresh (default)
         sdl12_audio (default)
         sdl12_core (default)
         sdl12_events (default)

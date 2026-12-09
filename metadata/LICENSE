@@ -22,7 +22,10 @@ SPDX header of each source file say which file is under which.
    this port. badge_hid is copyright (c) 2025 Badge.Team, under the MIT
    licence and the Unlicense. The SDL 1.2 headers in
    components/devilutionx/shim come from sdl12-compat and are copyright
-   Sam Lantinga, under the zlib licence.
+   Sam Lantinga, under the zlib licence. components/esp_driver_ppa is
+   ESP-IDF v6.0.2's PPA driver, copyright Espressif Systems, under the
+   Apache License 2.0, with an addition from tanmatsu-descent (8-bit input
+   through a palette).
 
 3. The libraries in components/devilutionx/3rdparty, as upstream
    DevilutionX builds them:
