@@ -205,7 +205,9 @@ set(game_defs
     DEFAULT_AUDIO_CHANNELS=2
     DEFAULT_AUDIO_BUFFER_SIZE=1024
     DEFAULT_AUDIO_RESAMPLING_QUALITY=2
-    DEFAULT_WIDTH=640
+    # The panel's own size: no black bars, more of the dungeon. About 30
+    # fps in town; 640x480 (about 40) is in Settings > Graphics.
+    DEFAULT_WIDTH=800
     DEFAULT_HEIGHT=480
     # 8-bit video, and the game draws straight into the video surface: no
     # second 640x480 surface and no copy (port/sdl12_video.c).

@@ -736,8 +736,8 @@ SDL_Surface* SDL_SetVideoMode(int width, int height, int bpp, Uint32 flags)
     // when the Fullscreen option changes (SetFullscreenMode() in
     // utils/display.cpp), and keeps drawing at the size it had.
     if (width == 0 || height == 0) {
-        width  = (screen != NULL && screen->pixels != NULL) ? screen->w : 640;
-        height = (screen != NULL && screen->pixels != NULL) ? screen->h : 480;
+        width  = (screen != NULL && screen->pixels != NULL) ? screen->w : MAX_W;
+        height = (screen != NULL && screen->pixels != NULL) ? screen->h : MAX_H;
     }
     if (!SDL_VideoModeOK(width, height, bpp, flags)) {
         if (screen != NULL && screen->pixels != NULL) {
@@ -746,9 +746,9 @@ SDL_Surface* SDL_SetVideoMode(int width, int height, int bpp, Uint32 flags)
         }
         // A diablo.ini from a PC can ask for 1920x1080. The game takes the
         // size it gets from SDL_GetVideoInfo().
-        ESP_LOGW(TAG, "No %dx%d mode: 640x480 instead", width, height);
-        width  = 640;
-        height = 480;
+        ESP_LOGW(TAG, "No %dx%d mode: %dx%d instead", width, height, MAX_W, MAX_H);
+        width  = MAX_W;
+        height = MAX_H;
     }
 
     if (screen == NULL) {

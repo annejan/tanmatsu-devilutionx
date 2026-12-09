@@ -2,7 +2,9 @@
 
 Diablo (1996) and Hellfire on [DevilutionX](https://github.com/diasurgical/devilutionx),
 for the [Tanmatsu](https://tanmatsu.cloud) and Konsool badges (ESP32-P4).
-With music and sound, at about 30 frames a second at 640x480.
+With music and sound, on the whole 800x480 panel at about 30 frames a
+second in town. 640x480 (about 40 frames a second, with black bars at the
+sides) is in Settings > Graphics > Resolution.
 
 This is a port, not a copy of the game: bring your own game data.
 
@@ -77,8 +79,9 @@ report.
 - The game is built for SDL 1.2 with the options of upstream's RG99 build,
   a handheld with 32 MiB of RAM. `components/devilutionx/port` implements
   the part of SDL 1.2 that the game uses, on the badge: 8-bit video drawn
-  straight into the screen, the PPA to put it on the panel, I2S sound, and
-  the keyboard and a USB mouse.
+  straight into the screen, the PPA to turn it into RGB565 through the
+  palette and to put it on the panel, a flip on the panel's refresh signal,
+  I2S sound, and the keyboard and a USB mouse.
 - The game's state (about 600 KB) is in PSRAM. The app is about 2.3 MB.
 - The debug build writes `log.txt` and `stdout.txt` to `/diablo`.
 
