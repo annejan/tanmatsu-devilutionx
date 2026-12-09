@@ -1,7 +1,7 @@
 # Diablo for Tanmatsu
 
 Diablo (1996) and Hellfire on [DevilutionX](https://github.com/diasurgical/devilutionx),
-for the [Tanmatsu](https://tanmatsu.cloud) and Konsool badges (ESP32-P4).
+for the [Tanmatsu](https://tanmatsu.cloud) badge (ESP32-P4).
 With music and sound, on the whole 800x480 panel at about 30 frames a
 second in town. 640x480 (about 40 frames a second, with black bars at the
 sides) is in Settings > Graphics > Resolution.
@@ -12,8 +12,7 @@ Status, version 0.1.0, played on a Tanmatsu:
   hero is saved and played in town and in the dungeon. A USB mouse works.
 - About 30 frames a second in town at 800x480, high 20s in a fight in the
   dungeon, 36 in the menu, about 40 at 640x480. The films play at their own 15 frames a second.
-- Not tested yet: long play, and the Konsool (CI builds the Konsool
-  binary, but nobody has run it).
+- Not tested yet: long play.
 - In the app repository: [pull request 259](https://github.com/Nicolai-Electronics/app-repository/pull/259).
 
 This is a port, not a copy of the game: bring your own game data.

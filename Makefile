@@ -38,12 +38,12 @@ SHELL := /usr/bin/env bash
 
 # Set IDF_TARGET based on device name
 
+# Only the Tanmatsu: badge.team will not make a Konsool until the ESP32-P4X
+# is stable.
 ifeq ($(DEVICE), tanmatsu)
 IDF_TARGET ?= esp32p4
-else ifeq ($(DEVICE), konsool)
-IDF_TARGET ?= esp32p4
 else
-$(error "Diablo only runs on the ESP32-P4 badges: DEVICE=tanmatsu or DEVICE=konsool")
+$(error "Diablo runs on the Tanmatsu: DEVICE=tanmatsu")
 endif
 
 IDF_PARAMS := -B $(BUILD) -DDEVICE=$(DEVICE) -DSDKCONFIG_DEFAULTS="$(SDKCONFIG_DEFAULTS)" -DSDKCONFIG=$(SDKCONFIG) -DIDF_TARGET=$(IDF_TARGET) -DFAT=$(FAT) -DDVX_RELEASE=$(RELEASE)
@@ -259,7 +259,6 @@ main/fat/icons/%.png: main/static/icons/%.svg
 .PHONY: buildall
 buildall:
 	$(MAKE) build DEVICE=tanmatsu
-	$(MAKE) build DEVICE=konsool
 
 # Vscode
 .PHONY: vscode
