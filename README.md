@@ -9,11 +9,12 @@ sides) is in Settings > Graphics > Resolution.
 Status, version 0.1.0, played on a Tanmatsu:
 
 - Diablo and Hellfire start, with music, sound and the intro films. A new
-  hero is saved and played in town. A USB mouse works.
-- About 30 frames a second in town at 800x480, 36 in the menu, about 40 at
-  640x480. The films play at their own 15 frames a second.
-- Not tested yet: long play in the dungeon, and the Konsool (CI builds the
-  Konsool binary, but nobody has run it).
+  hero is saved and played in town and in the dungeon. A USB mouse works.
+- About 30 frames a second in town at 800x480, high 20s in a fight in the
+  dungeon, 36 in the menu, about 40 at 640x480. The films play at their own 15 frames a second.
+- Not tested yet: long play, and the Konsool (CI builds the Konsool
+  binary, but nobody has run it).
+- In the app repository: [pull request 259](https://github.com/Nicolai-Electronics/app-repository/pull/259).
 
 This is a port, not a copy of the game: bring your own game data.
 

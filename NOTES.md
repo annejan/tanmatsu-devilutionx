@@ -62,3 +62,4 @@ Playtested: Hellfire starts and looks good, brief test only (2026-12-09). Not ye
 | 7 | Video modes down to 64x64 accepted: Diablo films ask for 320x192 (Hellfire 400x240); the PPA scales them (2.5x). Build 6 played: both intros play with sound; the Diablo one was small because 320x192 was refused. Build 7 played: full screen, 15 fps (the films' own rate), sound good. |
 
 Release 0.1.0: local release build (2,186,096 bytes) played on the badge, "played perfectly at almost 30 fps" (2026-12-09).
+CI binary v0.1.0 played on the badge; fights in the dungeon in the high 20s fps. App repository pull request #259 (2026-12-09).
