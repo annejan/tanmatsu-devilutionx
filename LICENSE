@@ -46,3 +46,7 @@ build the app with a changed copy of them.
 The app does not contain game data. Diablo and Hellfire are trademarks of
 Blizzard Entertainment, which has nothing to do with this port. Use your
 own copy of the game (the CD, or the GOG release).
+
+metadata/LICENSE, the licence file of the app repository package, is this
+text followed by the full text of every licence in LICENSES/
+(tools/mklicense.sh).
