@@ -56,3 +56,5 @@ badgelink command. `lsusb | grep 16d0:0f9a` shows the launcher in USB mode.
 
 Playtested: USB mouse works (2026-12-09).
 Playtested: Hellfire starts and looks good, brief test only (2026-12-09). Not yet tested thoroughly: dungeon levels, long play, intro film (-n), release build.
+| 6 | Intro films on (no -n). |
+| 7 | Video modes down to 64x64 accepted: Diablo films ask for 320x192 (Hellfire 400x240); the PPA scales them (2.5x). Build 6 played: both intros play with sound; the Diablo one was small because 320x192 was refused. Build 7 played: full screen, 15 fps (the films' own rate), sound good. |

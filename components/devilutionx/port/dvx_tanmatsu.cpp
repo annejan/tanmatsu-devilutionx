@@ -67,12 +67,11 @@ static void game_task(void* arg)
     static char arg3[]  = "--save-dir";
     static char arg5[]  = "--config-dir";
     static char dir[]   = DVX_DATA_DIR;
-    static char intro[] = "-n";  // no intro films yet
 #ifndef DVX_RELEASE
     static char verbose[] = "--verbose";
-    char*       argv[]    = {arg0, arg1, dir, arg3, dir, arg5, dir, intro, verbose, nullptr};
+    char*       argv[]    = {arg0, arg1, dir, arg3, dir, arg5, dir, verbose, nullptr};
 #else
-    char* argv[] = {arg0, arg1, dir, arg3, dir, arg5, dir, intro, nullptr};
+    char* argv[] = {arg0, arg1, dir, arg3, dir, arg5, dir, nullptr};
 #endif
     const int argc   = sizeof(argv) / sizeof(argv[0]) - 1;
     const int result = devilutionx_main(argc, argv);

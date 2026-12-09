@@ -710,7 +710,10 @@ int SDL_VideoModeOK(int width, int height, int bpp, Uint32 flags)
 {
     (void)flags;
     (void)bpp;
-    return (width >= 320 && height >= 200 && width <= MAX_W && height <= MAX_H) ? 8 : 0;
+    // Small modes too: the films ask for the film's size shaped like the
+    // panel (320x192 for Diablo's, 400x240 for Hellfire's), and the PPA
+    // scales them up to the panel.
+    return (width >= 64 && height >= 64 && width <= MAX_W && height <= MAX_H) ? 8 : 0;
 }
 
 // The panel's own size first: the game then draws more of the dungeon, with

@@ -83,6 +83,8 @@ report.
   palette and to put it on the panel, a flip on the panel's refresh signal,
   I2S sound, and the keyboard and a USB mouse.
 - The game's state (about 600 KB) is in PSRAM. The app is about 2.3 MB.
+- The films play full screen at their own 15 frames a second, scaled by the
+  PPA.
 - The debug build writes `log.txt` and `stdout.txt` to `/diablo`.
 
 `NOTES.md` has the decisions and the list of builds.
