@@ -63,3 +63,18 @@ Playtested: Hellfire starts and looks good, brief test only (2026-12-09). Not ye
 
 Release 0.1.0: local release build (2,186,096 bytes) played on the badge, "played perfectly at almost 30 fps" (2026-12-09).
 CI binary v0.1.0 played on the badge; fights in the dungeon in the high 20s fps. App repository pull request #259 (2026-12-09).
+
+## Lessons for the skill
+
+- Flipping on the panel's refresh signal (on_refresh_done via -Wl,--wrap=esp_lcd_dpi_panel_register_event_callbacks, chained to the BSP's callback) instead of a fixed 16.8 ms wait: 640x480 from 33-34 to 40-41 fps, flip wait 6.8-10.3 ms, 0 of 300 flips without a signal. Source: components/devilutionx/port/panel_refresh.c, display.c (1e1e891). Badge: yes. Belongs: display.md.
+- PPA blend engine reading 8-bit as L8 through a table (tanmatsu-descent's esp_driver_ppa): 6.4 ms at 640x480 against 16 ms on the CPU, 8 ms at 800x480; 0 of 307200 pixels differ from the CPU result. Source: port/sdl12_video.c convert_ppa() (1e1e891). Badge: yes. Belongs: display.md.
+- A copied crashlog.c stall detector restarts a healthy game 30 s after start unless something calls crashlog_progress(); call it in the event pump and at frame end. Source: port/sdl12_events.c SDL_PumpEvents, port/sdl12_video.c SDL_UpdateRect (4da65d2). Badge: yes. Belongs: scaffold.md, diagnostics.md.
+- DevilutionX 1.5.5 with UNPACKED_SAVES (upstream's RG99 option) never creates the save folder: a new hero cannot be saved ("Unable to open archive"). Use the default MPQ saves. Source: components/devilutionx/CMakeLists.txt (4da65d2). Badge: yes. Belongs: symptoms.md.
+- DevilutionX 1.5.5 does not compile with DEVILUTIONX_PALETTE_TRANSPARENCY_BLACK_16_LUT=OFF (primitive_render.cpp). Source: native build. Badge: no. Belongs: symptoms.md.
+- Films ask for a video mode of the film's size in the panel's shape (DevilutionX: 320x192 Diablo, 400x240 Hellfire). A shim that refuses small modes draws them small and centred; accept them and let the PPA scale (2.5x, 2x). Smacker films keep their own 15 fps. Source: port/sdl12_video.c SDL_VideoModeOK (b70f8bf). Badge: yes. Belongs: display.md.
+- The "USB disk drive" app (nl.nicolaielectronics.usbmsc) writes the SD card at about 675 KB/s (USB 1.1 full speed): 517 MB in about 13 min. A buffered rsync ran 200+ MB ahead of the disk and lost the tail and the rename when the disk vanished; copy with dd oflag=direct and verify with iflag=direct reads. Source: this session. Badge: yes. Belongs: storage-memory.md.
+- DevilutionX at 800x480 is game-bound in town: 25-28 ms of game time a frame against 12.5 ms at 640x480 (30 fps against 40). Source: debug log, build 4. Badge: yes. Belongs: choosing.md.
+- Size: DevilutionX 1.5.5 with SDL 1.2 options, debug 2,348,704 bytes, release 2,186,096 bytes (34 AppFS pages). Native x86-64 -Os: .text 1.61 MB + .rodata 0.33 MB. Badge: no. Belongs: choosing.md.
+- The package LICENSE must hold the full text of every licence in the binary (SUL, GPL, LGPL require it). Source: tools/mklicense.sh (69ee31d). Badge: no. Belongs: release.md.
+- The app-repository validator in a fresh worktree has no node_modules: run validate.js from the main checkout's .validator with the worktree's path. Badge: no. Belongs: release.md.
+- ugrep (the system grep here) prints matches from several files in parallel order, not in argument order: grep one file at a time when the order matters (it made two logs look swapped). Badge: no. Belongs: diagnostics.md.
