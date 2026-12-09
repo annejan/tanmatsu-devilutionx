@@ -6,11 +6,21 @@ With music and sound, on the whole 800x480 panel at about 30 frames a
 second in town. 640x480 (about 40 frames a second, with black bars at the
 sides) is in Settings > Graphics > Resolution.
 
+Status, version 0.1.0, played on a Tanmatsu:
+
+- Diablo and Hellfire start, with music, sound and the intro films. A new
+  hero is saved and played in town. A USB mouse works.
+- About 30 frames a second in town at 800x480, 36 in the menu, about 40 at
+  640x480. The films play at their own 15 frames a second.
+- Not tested yet: long play in the dungeon, and the Konsool (CI builds the
+  Konsool binary, but nobody has run it).
+
 This is a port, not a copy of the game: bring your own game data.
 
 ## Game data
 
-Copy these files to `/diablo` on the badge's SD card:
+This repository and the app do not include game data. The GOG release of
+Diablo + Hellfire is the tested edition. Copy these files to `/diablo` on the badge's SD card:
 
 - `DIABDAT.MPQ` from your Diablo CD or from the GOG release.
 - For Hellfire, also `hellfire.mpq`, `hfmonk.mpq`, `hfmusic.mpq` and
@@ -82,7 +92,8 @@ report.
   straight into the screen, the PPA to turn it into RGB565 through the
   palette and to put it on the panel, a flip on the panel's refresh signal,
   I2S sound, and the keyboard and a USB mouse.
-- The game's state (about 600 KB) is in PSRAM. The app is about 2.3 MB.
+- The game's state (about 600 KB) is in PSRAM. The release build is about
+  2.1 MB.
 - The films play full screen at their own 15 frames a second, scaled by the
   PPA.
 - The debug build writes `log.txt` and `stdout.txt` to `/diablo`.
@@ -91,10 +102,22 @@ report.
 
 ## Licence
 
-DevilutionX is under the Sustainable Use License: non-commercial use and
-free distribution only. The port is MIT. The libraries have their own
-licences. `LICENSE` has the details, `LICENSES/` the texts, and the
-repository follows [REUSE](https://reuse.software).
+| Part | Licence |
+|---|---|
+| DevilutionX (`components/devilutionx/devilutionx`) | Sustainable Use License 1.0: non-commercial use, distribution free of charge only |
+| The port (`main`, `components/devilutionx/port`, build files, tools) | MIT; `audio_out.c` and `sdlog.c` BSD-2-Clause |
+| SDL 1.2 headers (`components/devilutionx/shim`, from sdl12-compat) | Zlib |
+| PPA driver (`components/esp_driver_ppa`, ESP-IDF's with an addition) | Apache-2.0 |
+| badge_hid | MIT and Unlicense |
+| libmpq | GPL-2.0-or-later |
+| SDL_audiolib | LGPL-3.0-or-later; its resampler BSD-3-Clause, dr_wav and dr_mp3 Unlicense |
+| libsmackerdec | LGPL-2.1-or-later |
+| fmt, simpleini | MIT |
+| zlib | Zlib |
+| bzip2 | bzip2-1.0.6 |
+
+`LICENSE` has the details and `LICENSES/` the texts. The repository
+follows [REUSE](https://reuse.software): `reuse --include-submodules lint`.
 
 Diablo and Hellfire are trademarks of Blizzard Entertainment, which has
 nothing to do with this port.

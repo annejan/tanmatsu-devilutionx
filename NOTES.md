@@ -11,10 +11,12 @@
   Sustainable Use License of DevilutionX: the human said it is fine.
 - Public repository once it plays; push only on the human's word.
 - App on the SD card; game data copied with a card reader.
-- Game data: GOG "Diablo + Hellfire" installer, extracted to
-  `~/Projects/diablo-data` (DIABDAT.MPQ, hellfire.mpq, hfmonk.mpq,
-  hfmusic.mpq, hfvoice.mpq) with DevilutionX's `assets/`. That folder is
-  what goes to `/diablo` on the card.
+- Game data: the GOG "Diablo + Hellfire" release, extracted with
+  innoextract to a folder outside the repository (DIABDAT.MPQ,
+  hellfire.mpq, hfmonk.mpq, hfmusic.mpq, hfvoice.mpq) with DevilutionX's
+  `assets/`. That folder is what goes to `/diablo` on the card. Copied
+  with the "USB disk drive" app (USB 1.1, about 0.7 MB/s), checked by
+  reading it back.
 
 ## Decisions
 
